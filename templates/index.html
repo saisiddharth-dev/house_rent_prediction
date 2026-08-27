@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RentWise | House Rent Predictor</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="navbar">
+  <div class="brand"><span class="icon">⌂</span> RentWise</div>
+  <span class="tag">ML House Rent Prediction</span>
+</header>
+
+<main class="hero">
+<section class="intro">
+  <p class="eyebrow">SMART RENT ESTIMATION</p>
+  <h1>Estimate your home's monthly rent.</h1>
+  <p class="subtitle">Enter property details and our trained machine-learning model will estimate the monthly rental price.</p>
+  <div class="model-card">
+    <div><b>Linear Regression</b><small>Selected final model</small></div>
+    <div><b>85.57%</b><small>R² Score</small></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Property Details</h2>
+  <p class="hint">Enter the details below.</p>
+  <form id="rentForm">
+    <div class="grid">
+      <label>BHK<input id="bhk" type="number" min="1" value="2" required></label>
+      <label>Size (sqft)<input id="size" type="number" min="100" value="1000" required></label>
+      <label>Area Type<select id="area_type"><option>Super Area</option><option>Carpet Area</option><option>Built Area</option></select></label>
+      <label>City<select id="city"><option>Mumbai</option><option>Delhi</option><option>Chennai</option><option>Bangalore</option><option>Hyderabad</option><option selected>Kolkata</option></select></label>
+      <label class="full">Area Locality<input id="locality" value="Salt Lake City Sector 2" required></label>
+      <label>Furnishing Status<select id="furnishing_status"><option>Furnished</option><option selected>Semi-Furnished</option><option>Unfurnished</option></select></label>
+      <label>Tenant Preferred<select id="tenant_preferred"><option>Bachelors</option><option selected>Bachelors/Family</option><option>Family</option></select></label>
+      <label>Bathrooms<input id="bathroom" type="number" min="1" value="2" required></label>
+      <label>Point of Contact<select id="point_of_contact"><option selected>Contact Owner</option><option>Contact Agent</option><option>Contact Builder</option></select></label>
+      <label>Post Year<input id="post_year" type="number" value="2022" required></label>
+      <label>Post Month<input id="post_month" type="number" min="1" max="12" value="6" required></label>
+      <label>Current Floor<input id="current_floor" type="number" min="0" value="1" required></label>
+      <label>Total Floors<input id="total_floors" type="number" min="1" value="3" required></label>
+    </div>
+    <button id="predictBtn" type="submit">Predict Monthly Rent <span>→</span></button>
+  </form>
+
+  <div id="result" class="result hidden">
+    <small>Estimated Monthly Rent</small>
+    <strong id="rentValue">₹0</strong>
+    <span>Based on the details provided</span>
+  </div>
+  <div id="error" class="error hidden"></div>
+</section>
+</main>
+<footer>House Rent Prediction • Machine Learning Project</footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
